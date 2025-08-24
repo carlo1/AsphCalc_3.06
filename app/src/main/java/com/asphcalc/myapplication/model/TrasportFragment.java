@@ -1,6 +1,5 @@
 package com.asphcalc.myapplication.model;
 
-import android.app.Fragment;
 import android.content.Context;
 import android.os.Bundle;
 import android.os.Vibrator;
@@ -15,9 +14,11 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.fragment.app.Fragment; // Ho cambiato questo import
+
 import com.asphcalc.myapplication.R;
 
-public class TrasportFragment extends Fragment {
+public class TrasportFragment extends Fragment { // Ho cambiato questo per estendere la classe corretta
     private EditText number1;
     private EditText number2;
     private EditText number3;
@@ -53,15 +54,13 @@ public class TrasportFragment extends Fragment {
     private float v31 = 0;
     private float v40 = 0;
 
-   public TrasportFragment(){}
-	
-	@Override
+    public TrasportFragment(){}
+
+    @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
-            Bundle savedInstanceState) {
+                             Bundle savedInstanceState) {
 
         View rootView = inflater.inflate(R.layout.fragment_trasport, container, false);
-
-
 
         c = this.getActivity().getApplicationContext();
         tappetinonew = PreferencesUtils.getString(c, R.string.pref_tappetino, "Tapettino");
@@ -69,12 +68,6 @@ public class TrasportFragment extends Fragment {
         portata31new = PreferencesUtils.getString(c, R.string.pref_portata31, "31");
         portata40new = PreferencesUtils.getString(c, R.string.pref_portata40, "40");
 
-
-       // tappetinonew2 = PreferencesUtils.getString(c, R.string.TITOLO_PREF, "Tapettino");
-
-
-
-        //testo88 = (TextView)rootView.findViewById(R.id.testo88);
         number1 = (EditText)rootView.findViewById(R.id.number1);
         number2 = (EditText)rootView.findViewById(R.id.number2);
         number3 = (EditText)rootView.findViewById(R.id.number3);
@@ -86,40 +79,26 @@ public class TrasportFragment extends Fragment {
         ris40 = (TextView)rootView.findViewById(R.id.ris40);
         materiale = (EditText)rootView.findViewById(R.id.materiale);
         viaggi = (EditText)rootView.findViewById(R.id.viaggi);
-
         clickme = (Button)rootView.findViewById(R.id.clickme);
-
-
 
         number1.setImeOptions(EditorInfo.IME_ACTION_DONE);
         number2.setImeOptions(EditorInfo.IME_ACTION_DONE);
         number3.setImeOptions(EditorInfo.IME_ACTION_DONE);
         materiale.setImeOptions(EditorInfo.IME_ACTION_DONE);
         viaggi.setImeOptions(EditorInfo.IME_ACTION_DONE);
-        // pulsante in attesa e pronto a lanciare la funzione calculate()
-
-        //testo88.setText(tappetinonew);
 
         number1.setText(portata25new);
         number2.setText(portata31new);
         number3.setText(portata40new);
 
-
         // PREMI IL PULSANTE E INVIA IL TOAST
         clickme.setOnClickListener(new Button.OnClickListener() {
             public void onClick (View v){ calculate();
-                // chiudere la tastiera virtuale
-
-
                 InputMethodManager imm = (InputMethodManager)getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
                 imm.hideSoftInputFromWindow(number1.getWindowToken(), 0);
             }
 
-            // funzione calculate che somma num1+num2 presi dalle
-            // EditText chiamate number1 e number2
-            // e riporta il risultato, tot, nella TextView total
             private void calculate() {
-
                 String numberzero = materiale.getText().toString();
 
                 if (numberzero.equals("")) {
@@ -129,13 +108,8 @@ public class TrasportFragment extends Fragment {
                     via25.setText("0");
                     via31.setText("0");
                     via40.setText("0");
-
-
                     Toast.makeText(getActivity().getApplicationContext(), R.string.ToastTrasporto, Toast.LENGTH_LONG).show();
-                }
-
-
-                else {
+                } else {
                     num1= Float.parseFloat(number1.getText().toString());
                     num2= Float.parseFloat(number2.getText().toString());
                     num3= Float.parseFloat(number3.getText().toString());
@@ -146,60 +120,35 @@ public class TrasportFragment extends Fragment {
                     r31=(mat/num2);
                     r40=(mat/num3);
 
-                    String troncator25 = String.format("%.1f", r25);//valoretotale è il risultato delle mie operazioni
-                    ris25.setText(""+troncator25);// e funzione, ho notato anche che arrotonda
+                    String troncator25 = String.format("%.1f", r25);
+                    ris25.setText(""+troncator25);
 
-                    String troncator31 = String.format("%.1f", r31);//valoretotale è il risultato delle mie operazioni
-                    ris31.setText(""+troncator31);// e funzione, ho notato anche che arrotonda
+                    String troncator31 = String.format("%.1f", r31);
+                    ris31.setText(""+troncator31);
 
-                    String troncator40 = String.format("%.1f", r40);//valoretotale è il risultato delle mie operazioni
-                    ris40.setText(""+troncator40);// e funzione, ho notato anche che arrotonda
-
+                    String troncator40 = String.format("%.1f", r40);
+                    ris40.setText(""+troncator40);
 
                     v25=(r25/via);
                     v31=(r31/via);
                     v40=(r40/via);
 
-                    //****  STRINGA VECCHIA X VISUALIZZARE TUTTI I DECIMALI
-                    // risultato.setText(Float.toString(tot));
+                    String troncato = String.format("%.1f", v25);
+                    via25.setText(""+troncato);
 
+                    String troncato2 = String.format("%.1f", v31);
+                    via31.setText("" + troncato2);
 
-
-                    //testo nuovo x arrotondare e visualizzare solo 2 decimali
-                    String troncato = String.format("%.1f", v25);//valoretotale è il risultato delle mie operazioni
-                    via25.setText(""+troncato);// e funzione, ho notato anche che arrotonda
-
-                    String troncato2 = String.format("%.1f", v31);//valoretotale è il risultato delle mie operazioni
-                    via31.setText("" + troncato2);// e funzione, ho notato anche che arrotonda
-
-                    String troncato3 = String.format("%.1f", v40);//valoretotale è il risultato delle mie operazioni
-                    via40.setText(""+troncato3);// e funzione, ho notato anche che arrotonda
-
+                    String troncato3 = String.format("%.1f", v40);
+                    via40.setText(""+troncato3);
 
                     Vibrator mVibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
-
-// Vibrate for 300 milliseconds
                     mVibrator.vibrate(200);
 
                     Toast.makeText(getActivity().getApplicationContext(), R.string.toasttrasporto, Toast.LENGTH_LONG).show();
-
-
                 }
-
-
-
-
-
-// **************************prova immagine bottone************************
-
-
-
-
-
             }
-        } );
-
-
+        });
         return rootView;
     }
 }

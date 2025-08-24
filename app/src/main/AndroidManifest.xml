@@ -11,6 +11,7 @@
         android:label="@string/app_name" >
         <activity
             android:name=".MainActivity"
+            android:exported="true"
             android:elevation="2dp"
             android:label="@string/app_name"
             android:screenOrientation="portrait"
@@ -23,26 +24,31 @@
         </activity>
         <activity
             android:name=".model.versione"
-            android:theme="@style/Dialog2" >
+            android:theme="@style/Dialog2"
+            android:exported="false">
         </activity>
         <activity
             android:name=".model.dialogo_impostazioni"
-            android:theme="@style/Dialog2" >
+            android:theme="@style/Dialog2"
+            android:exported="false">
         </activity>
         <activity
             android:name=".model.PreferencesFromXml_unita"
             android:label="Setting"
-            android:theme="@style/Dialog2" >
+            android:theme="@style/Dialog2"
+            android:exported="false">
         </activity>
         <activity
             android:name=".model.PreferencesFromXml_trasporto"
             android:label="Setting"
-            android:theme="@style/Dialog2" >
+            android:theme="@style/Dialog2"
+            android:exported="false">
         </activity>
         <activity
             android:name=".model.PreferencesFromXml"
             android:label="Setting"
-            android:theme="@style/Dialog2" >
+            android:theme="@style/Dialog2"
+            android:exported="false">
         </activity>
 
     </application>

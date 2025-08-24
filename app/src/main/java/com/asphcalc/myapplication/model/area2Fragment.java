@@ -1,6 +1,5 @@
 package com.asphcalc.myapplication.model;
 
-import android.app.Fragment;
 import android.content.Context;
 import android.os.Bundle;
 import android.os.Vibrator;
@@ -15,9 +14,9 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.fragment.app.Fragment;
+
 import com.asphcalc.myapplication.R;
-
-
 
 public class area2Fragment extends Fragment {
 
@@ -46,11 +45,11 @@ public class area2Fragment extends Fragment {
     private int con1=0;
 
     public area2Fragment(){}
-	
-	@Override
+
+    @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
-            Bundle savedInstanceState) {
- 
+                             Bundle savedInstanceState) {
+
         View rootView = inflater.inflate(R.layout.fragment_area_new, container, false);
 
         numlar = (EditText)rootView.findViewById(R.id.numlar);
@@ -75,48 +74,38 @@ public class area2Fragment extends Fragment {
 
         // quando si clicca su forma area
 
-
         btnret.setOnClickListener(new Button.OnClickListener() {
             public void onClick (View v){ calculate_rectangle();
-                // chiudere la tastiera virtuale
-
                 InputMethodManager imm = (InputMethodManager)getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
                 imm.hideSoftInputFromWindow(numlun.getWindowToken(), 0);
             }
 
-
-
             private void calculate_rectangle() {
-            testo_nomearea.setText("Rettangolo");
-            numlar.setHint("Larghezza");
-            numlun.setHint("Lunghezza");
-            numalt.setHint("");
+                testo_nomearea.setText("Rettangolo");
+                numlar.setHint("Larghezza");
+                numlun.setHint("Lunghezza");
+                numalt.setHint("");
                 numlun.setText("");
                 numlar.setText("");
                 numalt.setText("");
-            numlar.setEnabled(true);
-            numlun.setEnabled(true);
-            numalt.setEnabled(false);
-            numlun.setVisibility(View.VISIBLE);
-            numalt.setVisibility(View.INVISIBLE);
-            numlar.setImeOptions(EditorInfo.IME_ACTION_NEXT);
-            numlun.setImeOptions(EditorInfo.IME_ACTION_DONE);
-            btnret.setBackground(getResources().getDrawable(R.drawable.button_verde_pressed_rectangle));
-            btntra.setBackground((getResources().getDrawable(R.drawable.button_verde_trapez)));
-            btncer.setBackground((getResources().getDrawable(R.drawable.button_verde_cerchio)));
-
+                numlar.setEnabled(true);
+                numlun.setEnabled(true);
+                numalt.setEnabled(false);
+                numlun.setVisibility(View.VISIBLE);
+                numalt.setVisibility(View.INVISIBLE);
+                numlar.setImeOptions(EditorInfo.IME_ACTION_NEXT);
+                numlun.setImeOptions(EditorInfo.IME_ACTION_DONE);
+                btnret.setBackground(getResources().getDrawable(R.drawable.button_verde_pressed_rectangle));
+                btntra.setBackground((getResources().getDrawable(R.drawable.button_verde_trapez)));
+                btncer.setBackground((getResources().getDrawable(R.drawable.button_verde_cerchio)));
             }
         });
 
         btntra.setOnClickListener(new Button.OnClickListener() {
             public void onClick (View v){ calculate_trapezio();
-                // chiudere la tastiera virtuale
-
-                  InputMethodManager imm = (InputMethodManager)getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
-                  imm.hideSoftInputFromWindow(numlun.getWindowToken(), 0);
+                InputMethodManager imm = (InputMethodManager)getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
+                imm.hideSoftInputFromWindow(numlun.getWindowToken(), 0);
             }
-
-
 
             private void calculate_trapezio() {
                 testo_nomearea.setText("Trapezio");
@@ -137,19 +126,14 @@ public class area2Fragment extends Fragment {
                 btnret.setBackground((getResources().getDrawable(R.drawable.button_verde_rectangle)));
                 btntra.setBackground((getResources().getDrawable(R.drawable.button_verde_pressed_traspez)));
                 btncer.setBackground((getResources().getDrawable(R.drawable.button_verde_cerchio)));
-
             }
         });
 
         btncer.setOnClickListener(new Button.OnClickListener() {
             public void onClick (View v){ calculate_cerchio();
-                // chiudere la tastiera virtuale
-
                 InputMethodManager imm = (InputMethodManager)getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
                 imm.hideSoftInputFromWindow(numlun.getWindowToken(), 0);
             }
-
-
 
             private void calculate_cerchio() {
                 testo_nomearea.setText("Cerchio");
@@ -165,196 +149,127 @@ public class area2Fragment extends Fragment {
                 numlun.setEnabled(false);
                 numalt.setEnabled(false);
                 numlar.setImeOptions(EditorInfo.IME_ACTION_DONE);
-
-
                 btnret.setBackground((getResources().getDrawable(R.drawable.button_verde_rectangle)));
                 btntra.setBackground((getResources().getDrawable(R.drawable.button_verde_trapez)));
                 btncer.setBackground((getResources().getDrawable(R.drawable.button_verde_pressed_cerchio)));
-
-
             }
         });
-      // calcola
-
+        // calcola
         buttoncal.setOnClickListener(new Button.OnClickListener() {
             public void onClick (View v){ calculate();
-                // chiudere la tastiera virtuale
-
                 InputMethodManager imm = (InputMethodManager)getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
                 imm.hideSoftInputFromWindow(numlun.getWindowToken(), 0);
             }
 
-
             private void calculate() {
-
                 String numberzero = numlar.getText().toString();
                 String numberzero2 = numlun.getText().toString();
-                 String numberzero3 = numalt.getText().toString();
+                String numberzero3 = numalt.getText().toString();
                 String codice_area = testo_nomearea.getText().toString();
 
-           if(codice_area.equals("Trapezio")) {
+                if(codice_area.equals("Trapezio")) {
+                    // ******************* Trapezio
+                    if (numberzero.equals("")) {
+                        Toast.makeText(getActivity().getApplicationContext(), R.string.toast_lar, Toast.LENGTH_LONG).show();
+                    } else if (numberzero2.equals("")){
+                        Toast.makeText(getActivity().getApplicationContext(), R.string.toast_lun, Toast.LENGTH_LONG).show();
+                    } else if (numberzero3.equals("")){
+                        Toast.makeText(getActivity().getApplicationContext(), R.string.toast_alt, Toast.LENGTH_LONG).show();
+                    } else {
+                        num1= Float.parseFloat(numlar.getText().toString());
+                        num2= Float.parseFloat(numlun.getText().toString());
+                        num3= Float.parseFloat(numalt.getText().toString());
+                        tot1=((num1+num2)/2*num3);
+                        tot2=(tot2+tot1);
+                        con1=(con1+1);
 
-                 // *******************     Trapezio
-                if (numberzero.equals("")) {
+                        String troncato = String.format("%.2f", tot1);
+                        textviewparziale.setText(""+troncato);
 
-                    Toast.makeText(getActivity().getApplicationContext(), R.string.toast_lar, Toast.LENGTH_LONG).show();
+                        String troncato2 = String.format("%.0f", tot2);
+                        textviewtotale.setText(""+troncato2);
+
+                        Vibrator mVibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
+                        mVibrator.vibrate(200);
+                        buttonagg.setEnabled(true);
+                        buttoncal.setEnabled(false);
+                        buttonagg.setVisibility(View.VISIBLE);
+                        buttoncal.setVisibility(View.INVISIBLE);
+                        textviewconta.setText("Sez."+con1+" ");
+                    }
                 }
-
-                else if (numberzero2.equals("")){
-
-                    Toast.makeText(getActivity().getApplicationContext(), R.string.toast_lun, Toast.LENGTH_LONG).show();
-                }
-                else if (numberzero3.equals("")){
-                     //   rifare il toast
-                    Toast.makeText(getActivity().getApplicationContext(), R.string.toast_alt, Toast.LENGTH_LONG).show();
-                }
-
-
-                else {
-                    num1= Float.parseFloat(numlar.getText().toString());
-                    num2= Float.parseFloat(numlun.getText().toString());
-                    num3= Float.parseFloat(numalt.getText().toString());
-                    tot1=((num1+num2)/2*num3);
-                    tot2=(tot2+tot1);
-                    con1=(con1+1);
-
-                    String troncato = String.format("%.2f", tot1);//valoretotale è il risultato delle mie operazioni
-                    textviewparziale.setText(""+troncato);// e funzione, ho notato anche che arrotonda
-
-                    String troncato2 = String.format("%.0f", tot2);//valoretotale è il risultato delle mie operazioni
-                    textviewtotale.setText(""+troncato2);// e funzione, ho notato anche che arrotonda
-
-                    Vibrator mVibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
-                    mVibrator.vibrate(200);
-                    buttonagg.setEnabled(true);
-                    buttoncal.setEnabled(false);
-                    buttonagg.setVisibility(View.VISIBLE);
-                    buttoncal.setVisibility(View.INVISIBLE);
-                   // buttoncal.setEnabled(false);
-
-                    textviewconta.setText("Sez."+con1+" ");
-
-
-                } }
                 // Cerchio **********************************************
-          else if (codice_area.equals("Cerchio")) {
+                else if (codice_area.equals("Cerchio")) {
+                    if (numberzero.equals("")) {
+                        Toast.makeText(getActivity().getApplicationContext(), R.string.toast_raggio, Toast.LENGTH_LONG).show();
+                    } else {
+                        num1= Float.parseFloat(numlar.getText().toString());
+                        num_raggio= (3.14f);
+                        tot1=(num1*num1*num_raggio);
+                        tot2=(tot2+tot1);
+                        con1=(con1+1);
 
+                        String troncato = String.format("%.2f", tot1);
+                        textviewparziale.setText(""+troncato);
 
-                if (numberzero.equals("")) {
+                        String troncato2 = String.format("%.0f", tot2);
+                        textviewtotale.setText(""+troncato2);
 
-                    Toast.makeText(getActivity().getApplicationContext(), R.string.toast_raggio, Toast.LENGTH_LONG).show();
+                        Vibrator mVibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
+                        mVibrator.vibrate(200);
+                        buttonagg.setEnabled(true);
+                        buttoncal.setEnabled(false);
+                        buttonagg.setVisibility(View.VISIBLE);
+                        buttoncal.setVisibility(View.INVISIBLE);
+                        textviewconta.setText("Sez."+con1+" ");
+                    }
                 }
-
-
+                // Se no risponde prima applica la Formula x il Rettangolo
                 else {
-                    num1= Float.parseFloat(numlar.getText().toString());
+                    if (numberzero.equals("")) {
+                        Toast.makeText(getActivity().getApplicationContext(), R.string.toast_lar, Toast.LENGTH_LONG).show();
+                    } else if (numberzero2.equals("")){
+                        Toast.makeText(getActivity().getApplicationContext(), R.string.toast_lun, Toast.LENGTH_LONG).show();
+                    } else {
+                        num1= Float.parseFloat(numlar.getText().toString());
+                        num2= Float.parseFloat(numlun.getText().toString());
+                        tot1=(num1*num2);
+                        tot2=(tot2+tot1);
+                        con1=(con1+1);
 
-                    num_raggio= (3.14f);
-                    tot1=(num1*num1*num_raggio);
-                    tot2=(tot2+tot1);
-                    con1=(con1+1);
+                        String troncato = String.format("%.2f", tot1);
+                        textviewparziale.setText(""+troncato);
 
-                    String troncato = String.format("%.2f", tot1);//valoretotale è il risultato delle mie operazioni
-                    textviewparziale.setText(""+troncato);// e funzione, ho notato anche che arrotonda
+                        String troncato2 = String.format("%.0f", tot2);
+                        textviewtotale.setText(""+troncato2);
 
-                    String troncato2 = String.format("%.0f", tot2);//valoretotale è il risultato delle mie operazioni
-                    textviewtotale.setText(""+troncato2);// e funzione, ho notato anche che arrotonda
-
-                    Vibrator mVibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
-                    mVibrator.vibrate(200);
-                    buttonagg.setEnabled(true);
-                    buttoncal.setEnabled(false);
-                    buttonagg.setVisibility(View.VISIBLE);
-                    buttoncal.setVisibility(View.INVISIBLE);
-                    // buttoncal.setEnabled(false);
-
-                    textviewconta.setText("Sez."+con1+" ");
-
-
-                } }
-
-                  // Se no riponde prima applica la Formula x il Rettangolo
-           else {
-
-
-               if (numberzero.equals("")) {
-
-                   Toast.makeText(getActivity().getApplicationContext(), R.string.toast_lar, Toast.LENGTH_LONG).show();
-               }
-
-               else if (numberzero2.equals("")){
-
-                   Toast.makeText(getActivity().getApplicationContext(), R.string.toast_lun, Toast.LENGTH_LONG).show();
-               }
-
-
-               else {
-                   num1= Float.parseFloat(numlar.getText().toString());
-                   num2= Float.parseFloat(numlun.getText().toString());
-                   tot1=(num1*num2);
-                   tot2=(tot2+tot1);
-                   con1=(con1+1);
-
-                   String troncato = String.format("%.2f", tot1);//valoretotale è il risultato delle mie operazioni
-                   textviewparziale.setText(""+troncato);// e funzione, ho notato anche che arrotonda
-
-                   String troncato2 = String.format("%.0f", tot2);//valoretotale è il risultato delle mie operazioni
-                   textviewtotale.setText(""+troncato2);// e funzione, ho notato anche che arrotonda
-
-                   Vibrator mVibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
-                   mVibrator.vibrate(200);
-                   buttonagg.setEnabled(true);
-                   buttoncal.setEnabled(false);
-                   buttonagg.setVisibility(View.VISIBLE);
-                   buttoncal.setVisibility(View.INVISIBLE);
-                   // buttoncal.setEnabled(false);
-
-                   textviewconta.setText("Sez."+con1+" ");
-
-
-               } }
-
-
-
+                        Vibrator mVibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
+                        mVibrator.vibrate(200);
+                        buttonagg.setEnabled(true);
+                        buttoncal.setEnabled(false);
+                        buttonagg.setVisibility(View.VISIBLE);
+                        buttoncal.setVisibility(View.INVISIBLE);
+                        textviewconta.setText("Sez."+con1+" ");
+                    }
+                }
             }
         });
-
-
-        //// da sistemare
-
-        //Intent Passadati = new Intent(this, Pagina4.class);
-        //String pkg = getPackageName();
-
-        //Passo i dati all'Intent figlio tramite la funzione putExtra
-        //Passadati.putExtra("Test1",textviewtotale.getText().toString());
-
 
         // quando si clicca su aggiungi
         buttonagg.setOnClickListener(new Button.OnClickListener() {
             public void onClick (View v){ calculate2();
-                // chiudere la tastiera virtuale
-
                 InputMethodManager imm = (InputMethodManager)getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
                 imm.hideSoftInputFromWindow(numlun.getWindowToken(), 0);
             }
 
-
-
             private void calculate2() {
                 String codice_area = testo_nomearea.getText().toString();
-
                 numlun.setText("");
                 numlar.setText("");
                 numalt.setText("");
-                // num1=Float.parseFloat(numlar.getText().toString());
-                // num2=Float.parseFloat(numlun.getText().toString());
                 tot12=(tot1);
-
-                String troncato12 = String.format("%.2f", tot12);//valoretotale è il risultato delle mie operazioni
-              //  textviewparziale2.setText(num1+" * "+num2+" = "+""+troncato12);// e funzione, ho notato anche che arrotonda
-                textviewparziale2.setText(codice_area+" = "+""+troncato12+" Sez. "+con1);// e funzione, ho notato anche che arrotonda
-
-
+                String troncato12 = String.format("%.2f", tot12);
+                textviewparziale2.setText(codice_area+" = "+""+troncato12+" Sez. "+con1);
 
                 Vibrator mVibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
                 mVibrator.vibrate(200);
@@ -364,29 +279,17 @@ public class area2Fragment extends Fragment {
                 buttoncal.setEnabled(true);
                 buttonagg.setVisibility(View.INVISIBLE);
                 buttoncal.setVisibility(View.VISIBLE);
-
-
             }
         });
-
-
 
         // quando si clicca su azzera
         buttonazz.setOnClickListener(new Button.OnClickListener() {
             public void onClick (View v){ calculate3();
-                // chiudere la tastiera virtuale
-
                 InputMethodManager imm = (InputMethodManager)getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
                 imm.hideSoftInputFromWindow(numlun.getWindowToken(), 0);
             }
 
-
-
             private void calculate3() {
-
-                //num1=Float.parseFloat(numlar.getText().toString());
-                //num2=Float.parseFloat(numlun.getText().toString());
-
                 num1=(0);
                 num2=(0);
                 tot1=(0);
@@ -411,4 +314,3 @@ public class area2Fragment extends Fragment {
         return rootView;
     }
 }
-

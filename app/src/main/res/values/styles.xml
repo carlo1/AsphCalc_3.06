@@ -3,31 +3,22 @@
     <color name="actionBarBackgroundColor">#ff1b89d8</color>
     <color name="actionBarTextColor">#ffffffff</color>
 
-    <style name="MyTheme" parent="@android:style/Theme.DeviceDefault.Light">
-        <item name="android:actionBarStyle">@style/MyTheme.ActionBarStyle</item>
-        <item name="android:colorPrimary">@color/actionBarBackgroundColor</item>
-        <item name="android:colorPrimaryDark">@color/actionBarBackgroundColorDark</item>
-        <item name="android:elevation">4dp</item>
+    <style name="MyTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+
+        <item name="colorPrimary">@color/actionBarBackgroundColor</item>
+        <item name="colorPrimaryDark">@color/actionBarBackgroundColorDark</item>
+        <item name="colorAccent">@color/accent_material_light</item>
+
+        <item name="android:elevation" tools:targetApi="21">4dp</item>
         <item name="android:label">"@string/app_name"</item>
-        <item name="android:navigationBarColor">@color/black</item>
-        <item name="android:colorAccent">@color/accent_material_light</item>
-
-
+        <item name="android:navigationBarColor" tools:targetApi="21">@color/black</item>
     </style>
 
-    <style name="MyTheme.ActionBarStyle" parent="@android:style/Widget.DeviceDefault.Light.ActionBar">
-        <item name="android:titleTextStyle">@style/MyTheme.ActionBar.TitleTextStyle</item>
-        <item name="android:background">@color/actionBarBackgroundColor</item>
-    </style>
-    <style name="MyTheme.ActionBar.TitleTextStyle" parent="@android:style/TextAppearance.DeviceDefault.Widget.ActionBar.Title">
-        <item name="android:textColor">@color/actionBarTextColor</item>
-    </style>
-
-    <style name="Dialog2" parent="android:Theme.DeviceDefault.Light.Dialog" >
-        <item name="android:colorAccent">@color/accent_material_light_2</item>
+    <style name="Dialog2" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorAccent">@color/accent_material_light_2</item>
         <item name="android:colorForeground">@color/foreground_material_light</item>
-        <item name="android:navigationBarColor">@color/black</item>
+        <item name="android:navigationBarColor" tools:targetApi="21">@color/black</item>
     </style>
-
-
 </resources>

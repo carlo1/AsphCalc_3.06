@@ -1,6 +1,5 @@
 package com.asphcalc.myapplication.model;
 
-import android.app.Fragment;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -19,9 +18,11 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.fragment.app.Fragment; // Ho cambiato questo import
+
 import com.asphcalc.myapplication.R;
 
-public class VerifyFragment extends Fragment {
+public class VerifyFragment extends Fragment { // Ho cambiato questo per estendere la classe corretta
 
     // prova somma demo
     private EditText number1;
@@ -53,15 +54,13 @@ public class VerifyFragment extends Fragment {
     private String toutvenantnuovo="Tout-Venant";
     private String tappetinomodificatonuovo="Tappetino Mod.";
 
-
     public VerifyFragment(){}
-	
-	@Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-            Bundle savedInstanceState) {
- 
-        View rootView = inflater.inflate(R.layout.fragment_verify2, container, false);
 
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+
+        View rootView = inflater.inflate(R.layout.fragment_verify2, container, false);
 
         c = this.getActivity().getApplicationContext();
         unitamisuranew = PreferencesUtils.getString(c, R.string.pref_unitamisura, "Ton.");
@@ -74,14 +73,10 @@ public class VerifyFragment extends Fragment {
         toutvenantnuovo = PreferencesUtils.getString(c, R.string.pref_toutvenant, "Tout-Venant");
         tappetinomodificatonuovo = PreferencesUtils.getString(c, R.string.pref_tappetimodificato, "Tappetino mod.");
 
-
-
-
         textview8 = (TextView)rootView.findViewById(R.id.textView8);
         number1 = (EditText)rootView.findViewById(R.id.number1);
         number2 = (EditText)rootView.findViewById(R.id.number2);
         number3 = (EditText)rootView.findViewById(R.id.number3);
-        // ok
         risultato = (TextView)rootView.findViewById(R.id.risultato);
         clickme = (Button)rootView.findViewById(R.id.clickme);
         testomat = (TextView)rootView.findViewById(R.id.testomat);
@@ -91,19 +86,9 @@ public class VerifyFragment extends Fragment {
         number2.setImeOptions(EditorInfo.IME_ACTION_DONE);
         number3.setImeOptions(EditorInfo.IME_ACTION_DONE);
 
-        // pulsante in attesa e pronto a lanciare la funzione calculate()
-
         textview8.setText(unitamisuranew+" x MC.");
-        //PROVA SPINNER
-
 
         final Spinner spinner = (Spinner) rootView.findViewById(R.id.spinner);
-
-        //e il listener che verra' eseguito quando l'utente seleziona un elemento
-
-
-
-
 
         String materiali3[] = {tappetinonuovo,bindernuovo,toutvenantnuovo,tappetinomodificatonuovo};
         ArrayAdapter adapter = new ArrayAdapter(getActivity(), android.R.layout.simple_spinner_item,materiali3);
@@ -111,158 +96,80 @@ public class VerifyFragment extends Fragment {
         spinner.setAdapter(adapter);
 
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-
             public void onItemSelected(AdapterView<?> adapter, View view,int pos, long id ) {
                 final String selected = (String)adapter.getItemAtPosition(pos);
-                //Toast.makeText(
-                //      getApplicationContext(),
-                //   "hai selezionato "+selected ,
-                // Toast.LENGTH_LONG
-                // ).show();
-
                 testomat.setText((selected));
-
-                //CAMBIO PESO SPECIFICO
 
                 if (selected.equals (tappetinonuovo)){
                     number3.setText((pesospecif23new));
                     risultato.setText(R.string.ricalcola);
-                    //number3.setText(("23"));
-                }
-
-                else if (selected.equals(bindernuovo)){
+                } else if (selected.equals(bindernuovo)){
                     number3.setText((pesospecif22new));
                     risultato.setText(R.string.ricalcola);
-                }
-                else if (selected.equals(toutvenantnuovo)){
+                } else if (selected.equals(toutvenantnuovo)){
                     number3.setText((pesospecif21new));
                     risultato.setText(R.string.ricalcola);
-                }
-
-                else if (selected.equals(tappetinomodificatonuovo)){
+                } else if (selected.equals(tappetinomodificatonuovo)){
                     number3.setText((pesospecif235new));
                     risultato.setText(R.string.ricalcola);
-                }
-                else {
+                } else {
                     number3.setText(("2"));
                 }
-
-                //nome = "Tappetino";int c = ...;
-
-
             }
 
             public void onNothingSelected(AdapterView<?> arg0) {}
         });
 
-
-        // PREMI IL PULSANTE E INVIA IL TOAST
         clickme.setOnClickListener(new Button.OnClickListener() {
             public void onClick (View v){ calculate();
-                // chiudere la tastiera virtuale
-
-
                 InputMethodManager imm = (InputMethodManager)getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
                 imm.hideSoftInputFromWindow(number1.getWindowToken(), 0);
-
             }
 
-            // funzione calculate che somma num1+num2 presi dalle
-            // EditText chiamate number1 e number2
-            // e riporta il risultato, tot, nella TextView total
             private void calculate() {
-
                 String numberzero = number1.getText().toString();
                 String numberzero2 = number2.getText().toString();
 
                 if (numberzero.equals("")) {
                     risultato.setText("0");
                     Toast.makeText(getActivity().getApplicationContext(), R.string.toastarea, Toast.LENGTH_LONG).show();
-                }
-
-
-
-
-                else if (numberzero2.equals("")) {
+                } else if (numberzero2.equals("")) {
                     risultato.setText("0");
                     Toast.makeText( getActivity().getApplicationContext(), R.string.toasttonelate,Toast.LENGTH_LONG).show();
-                }
-
-                else {
+                } else {
                     num1=Integer.parseInt(number1.getText().toString());
                     num2=Float.parseFloat(number2.getText().toString());
                     num3=Float.parseFloat(number3.getText().toString());
 
-
                     tot=(num2/num3/num1*100);
-                    //****  STRINGA VECCHIA X VISUALIZZARE TUTTI I DECIMALI
-                    //risultato.setText(Float.toString(tot));
-
-
-                    //testo nuovo x arrotondare e visualizzare solo 2 decimali
-                    String troncato = String.format ("%.2f", tot);//valoretotale è il risultato delle mie operazioni
-                    risultato.setText(""+troncato);// e funzione, ho notato anche che arrotonda
+                    String troncato = String.format ("%.2f", tot);
+                    risultato.setText(""+troncato);
 
                     Vibrator mVibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
-
-// Vibrate for 300 milliseconds
                     mVibrator.vibrate(200);
 
                     Toast.makeText( getActivity().getApplicationContext(), R.string.toastcondividi,Toast.LENGTH_LONG).show();
                     condividi.setVisibility(View.VISIBLE);
-
                 }
-
             }
+        });
 
-
-
-            {
-
-
-
-                condividi.setOnClickListener(new Button.OnClickListener() {
-                    public void onClick (View v){ condividere();
-
-                    }
-
-                });
-
+        condividi.setOnClickListener(new Button.OnClickListener() {
+            public void onClick (View v){ condividere();
             }
-
-
-
 
             private void condividere() {
-                // spinner = (Spinner) findViewById(R.id.spinner);
-                //String item = parent.getItemAtPosition(position).toString();
-                //Toast.makeText(parent.getContext(), item, Toast.LENGTH_LONG).show();
-
                 Vibrator mVibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
-
-// Vibrate for 300 milliseconds
-
-
-
-
                 mVibrator.vibrate(200);
                 final Intent Intent =  new  Intent ();
                 Intent.setType("text/plain");
-                Intent . setAction(Intent.ACTION_SEND);
-
-                Intent . putExtra(Intent.EXTRA_TEXT,getResources().getString(R.string.toastlospessore) + " " + testomat.getText()+" "+
+                Intent.setAction(Intent.ACTION_SEND);
+                Intent.putExtra(Intent.EXTRA_TEXT,getResources().getString(R.string.toastlospessore) + " " + testomat.getText()+" "+
                         getResources().getString(R.string.e)+ " "+ risultato.getText() +" " +getResources().getString(R.string.centimetro));
                 startActivity(Intent.createChooser(Intent, getString(R.string.share_message)));
-
-
-
             }
-
-
-        } );
-
+        });
 
         return rootView;
-        }
-        }
-
+    }
+}
