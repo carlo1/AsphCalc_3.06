@@ -21,4 +21,5 @@
         <item name="android:colorForeground">@color/foreground_material_light</item>
         <item name="android:navigationBarColor" tools:targetApi="21">@color/black</item>
     </style>
+
 </resources>

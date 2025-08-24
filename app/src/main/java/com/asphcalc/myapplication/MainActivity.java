@@ -13,6 +13,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ListView;
+import android.graphics.Color; // Aggiunta questa riga
 
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AlertDialog;
@@ -58,6 +59,9 @@ public class MainActivity extends AppCompatActivity {
 
         mToolbar = findViewById(R.id.my_toolbar);
         setSupportActionBar(mToolbar);
+
+        // Imposta il colore del titolo della Toolbar su nero
+        mToolbar.setTitleTextColor(Color.BLACK);
 
         mTitle = mDrawerTitle = getTitle();
 
