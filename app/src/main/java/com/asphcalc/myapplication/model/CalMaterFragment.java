@@ -249,7 +249,7 @@ public class CalMaterFragment extends Fragment {
 
                 Intent intent1 = new Intent(getActivity(), CalMaterFragment.class);
                 intent1.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                PendingIntent pending1 = PendingIntent.getActivity(getActivity(), 0, intent1, 0);
+                PendingIntent pending1 = PendingIntent.getActivity(getActivity(), 0, intent1, PendingIntent.FLAG_IMMUTABLE);
                 builder.setContentIntent(pending1);
                 builder.build();
 
